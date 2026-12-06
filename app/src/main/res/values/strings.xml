@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FIN Companion</string>
+    <string name="not_paired">Not paired</string>
+    <string name="paired_with">Paired with %1$s</string>
+    <string name="paired_on">Paired on %1$s</string>
+    <string name="pairing">Pairing…</string>
+    <string name="scan">Scan pairing QR code</string>
+    <string name="scan_failed">The QR code could not be scanned.</string>
+</resources>

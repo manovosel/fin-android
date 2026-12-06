@@ -1,0 +1,17 @@
+# Gradle
+.gradle/
+build/
+app/build/
+
+# Local machine configuration
+local.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Android build leftovers
+captures/
+.externalNativeBuild/
+.cxx/

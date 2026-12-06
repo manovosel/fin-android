@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'dk.novosel.fin.companion'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'dk.novosel.fin.companion'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+// The Google code scanner (ML Kit) is the only runtime dependency: it scans
+// the pairing QR code without a camera permission. Everything else is the
+// platform: HttpURLConnection for the redeem call, org.json for the response,
+// and the Android Keystore for the credential.
+dependencies {
+    implementation 'com.google.android.gms:play-services-code-scanner:16.1.0'
+
+    testImplementation 'junit:junit:4.13.2'
+    // org.json exists in the Android runtime but is a stub in the unit-test
+    // classpath, so the real implementation is added for the JVM tests only.
+    testImplementation 'org.json:json:20240303'
+}
